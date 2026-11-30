@@ -163,8 +163,9 @@ function UkraineMask() {
     if (!shape) return null;
     return (
         <>
-            <Polygon positions={shape.outside} interactive={false} pathOptions={{ className: "ukraine-mask", stroke: false }} />
-            <Polygon positions={shape.outlines} interactive={false} pathOptions={{ className: "ukraine-outline", fill: false }} />
+            {/* className must be a constructor option: Leaflet ignores it in setStyle(), which is what pathOptions uses */}
+            <Polygon positions={shape.outside} interactive={false} className="ukraine-mask" stroke={false} />
+            <Polygon positions={shape.outlines} interactive={false} className="ukraine-outline" fill={false} />
         </>
     );
 }

@@ -106,7 +106,7 @@ export const AboutScreen = ({ points }: { points: PointSummary[] }) => (
                     <span className="text-sm font-semibold text-brand-secondary md:text-md">Команда</span>
                     <h2 className="mt-3 text-display-xs font-semibold text-primary md:text-display-sm">Хто створив Eco Guard</h2>
                     <p className="mt-3 text-md text-tertiary md:text-lg">
-                        Проєкт створено в рамках навчального проєкту у Львівському національному університеті імені Івана Франка.
+                        Проєкт створено в рамках навчального проєкту у ЛНУ ім. Івана Франка.
                     </p>
                 </div>
                 <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4 lg:grid-cols-8">

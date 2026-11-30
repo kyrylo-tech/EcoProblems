@@ -76,11 +76,11 @@ export const FooterLarge02 = () => {
             <div className="border-t border-secondary bg-primary py-10 md:py-12">
                 <div className="mx-auto max-w-container px-4 md:px-8">
                     <div className="flex flex-col-reverse justify-between gap-6 md:flex-row">
-                        <p className="text-sm text-quaternary">© Eco Guard. Дані карти додають користувачі та перевіряють модератори.</p>
+                        <p className="text-sm text-quaternary">© {new Date().getFullYear()} Eco Guard. Усі права захищено.</p>
                         <p className="text-sm text-quaternary">
                             Створено в рамках проєкту у{" "}
                             <a href="https://lnu.edu.ua" target="_blank" rel="noopener noreferrer" className="rounded-xs underline underline-offset-3 outline-focus-ring hover:text-tertiary focus-visible:outline-2 focus-visible:outline-offset-2">
-                                Львівському національному університеті імені Івана Франка
+                                ЛНУ ім. Івана Франка
                             </a>
                         </p>
                     </div>
