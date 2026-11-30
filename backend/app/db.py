@@ -4,30 +4,54 @@ from enum import StrEnum
 from typing import Annotated
 
 from fastapi import Depends
-from sqlalchemy import DateTime, Enum, MetaData, TypeDecorator, create_engine, event
+from sqlalchemy import DateTime, Enum, MetaData, String, TypeDecorator, create_engine, event, make_url
+from sqlalchemy.ext.compiler import compiles
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
+from sqlalchemy.sql.functions import GenericFunction
 
 from app.config import settings
+
+IS_SQLITE = make_url(settings.database_url).get_backend_name() == "sqlite"
 
 engine = create_engine(
     settings.database_url,
     echo=settings.debug,
-    connect_args={"check_same_thread": False},
+    **(
+        {"connect_args": {"check_same_thread": False}}
+        # MySQL drops idle connections (wait_timeout): check and recycle them
+        if IS_SQLITE
+        else {"pool_pre_ping": True, "pool_recycle": 1800}
+    ),
 )
+
+
+class casefold(GenericFunction):  # noqa: N801 — SQL function name, used as func.casefold(...)
+    """Unicode-aware lower-casing for case-insensitive search (Cyrillic included)."""
+
+    type = String()
+    inherit_cache = True
+
+
+@compiles(casefold, "mysql")
+def _casefold_mysql(element, compiler, **kw) -> str:
+    # MySQL's lower() is Unicode-aware for utf8mb4
+    return f"lower({compiler.process(element.clauses, **kw)})"
 
 
 def _casefold(value: str | None) -> str | None:
     return value.casefold() if value is not None else None
 
 
-@event.listens_for(engine, "connect")
-def _sqlite_setup(dbapi_connection, _connection_record) -> None:
-    cursor = dbapi_connection.cursor()
-    cursor.execute("PRAGMA foreign_keys=ON")
-    cursor.execute("PRAGMA journal_mode=WAL")
-    cursor.close()
-    # SQLite's lower()/LIKE are ASCII-only; this gives Unicode-aware case-insensitive search (Cyrillic)
-    dbapi_connection.create_function("casefold", 1, _casefold, deterministic=True)
+if IS_SQLITE:
+
+    @event.listens_for(engine, "connect")
+    def _sqlite_setup(dbapi_connection, _connection_record) -> None:
+        cursor = dbapi_connection.cursor()
+        cursor.execute("PRAGMA foreign_keys=ON")
+        cursor.execute("PRAGMA journal_mode=WAL")
+        cursor.close()
+        # SQLite's lower()/LIKE are ASCII-only; register casefold() for Unicode-aware search
+        dbapi_connection.create_function("casefold", 1, _casefold, deterministic=True)
 
 
 SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)

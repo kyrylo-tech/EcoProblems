@@ -8,3 +8,5 @@ pwdlib[argon2]==0.4.2
 PyJWT==2.15.1
 python-multipart==0.0.34
 httpx==0.28.1
+PyMySQL==1.2.4
+cryptography==50.0.2

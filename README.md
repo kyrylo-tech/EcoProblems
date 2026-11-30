@@ -85,3 +85,30 @@ http://localhost:3000. Запити на `/api/*` Next проксує на бе�
 - Server Actions (`src/lib/auth-actions.ts`) викликають `/api/auth/login` і `/api/auth/register` та кладуть JWT у httpOnly-cookie `eg_session` (без «Запам'ятати мене» — до закриття браузера). Вихід — видалення cookie.
 - Server Components: `getCurrentUser()` з `src/lib/current-user.ts` (root layout передає користувача в Header).
 - Клієнтські запити `api()` на `/api/*`: `src/proxy.ts` перетворює cookie на `Authorization: Bearer`, тож токен у JS не потрапляє.
+
+## Деплой (Railway)
+
+Три сервіси в одному проєкті: **MySQL**, бекенд (Root Directory `/backend`), фронтенд (Root Directory `/frontend`).
+
+**Бекенд** — старт описаний у `backend/railpack.json` → `backend/start.sh` (міграції + uvicorn на `0.0.0.0:$PORT`).
+У Settings → Deploy поле Custom Start Command має бути порожнім.
+
+| Змінна | Значення |
+| --- | --- |
+| `DATABASE_URL` | `${{MySQL.MYSQL_URL}}` |
+| `SECRET_KEY` | довгий випадковий рядок (`python -c "import secrets; print(secrets.token_urlsafe(48))"`) |
+| `PORT` | `8080` |
+| `CORS_ORIGINS` | `["https://<домен фронтенду>"]` |
+
+Volume для фото: підключити до сервісу бекенду з mount path `/data` — фото підуть у `/data/uploads` автоматично.
+
+**Фронтенд**
+
+| Змінна | Значення |
+| --- | --- |
+| `BACKEND_URL` | `http://${{<сервіс бекенду>.RAILWAY_PRIVATE_DOMAIN}}:${{<сервіс бекенду>.PORT}}` |
+
+Публічний домен кожного сервісу має дивитися на порт `8080`.
+
+Адмін / демо-дані на проді: `railway link`, потім `railway ssh --service <сервіс бекенду>` і всередині
+`python -m app.cli create-admin --email ... --password ...` (і за бажанням `python -m app.cli seed`).
