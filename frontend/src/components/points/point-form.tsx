@@ -292,7 +292,7 @@ export const PointForm = ({ catalog, isAuthenticated, point, isAdmin = false }: 
                 </div>
                 <div className="flex flex-wrap gap-3">
                     <Button href="/login?next=/points/new">Увійти</Button>
-                    <Button color="secondary" href="/register">
+                    <Button color="secondary" href="/register?next=/points/new">
                         Зареєструватися
                     </Button>
                 </div>

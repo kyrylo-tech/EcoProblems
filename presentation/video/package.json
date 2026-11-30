@@ -1,0 +1,18 @@
+{
+    "name": "eco-guard-video",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "record": "node record.mjs",
+        "studio": "remotion studio src/index.ts --browser-executable=\"C:/Program Files/Google/Chrome/Application/chrome.exe\"",
+        "render": "remotion render src/index.ts EcoGuard out/eco-guard.mp4 --crf=16 --browser-executable=\"C:/Program Files/Google/Chrome/Application/chrome.exe\" --chrome-mode=chrome-for-testing"
+    },
+    "dependencies": {
+        "@remotion/cli": "^4.0.548",
+        "@remotion/google-fonts": "^4.0.548",
+        "playwright-core": "^1.65.1",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "remotion": "^4.0.548"
+    }
+}
