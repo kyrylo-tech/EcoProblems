@@ -54,7 +54,7 @@ export const MyPointsScreen = ({ catalog }: { catalog: Catalog | null }) => {
                     </Button>
                 </div>
 
-                <ButtonGroup aria-label="Статус" selectedKeys={[status]} disallowEmptySelection onSelectionChange={(keys) => setStatus([...keys][0] as StatusFilter)} className="max-w-full overflow-x-auto">
+                <ButtonGroup size="sm" aria-label="Статус" selectedKeys={[status]} disallowEmptySelection onSelectionChange={(keys) => setStatus([...keys][0] as StatusFilter)} className="max-w-full overflow-x-auto">
                     <ButtonGroupItem id="all">Усі</ButtonGroupItem>
                     <ButtonGroupItem id="pending">На модерації</ButtonGroupItem>
                     <ButtonGroupItem id="approved">Схвалені</ButtonGroupItem>

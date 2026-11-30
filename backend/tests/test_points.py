@@ -352,3 +352,39 @@ def test_other_user_cannot_delete(client, public_point, other_user):
 def test_admin_can_delete(client, create_point, admin):
     point = create_point()
     assert client.delete(f"/api/points/{point['id']}", headers=admin.headers).status_code == 204
+
+
+# --- Unknown schedule -----------------------------------------------------------------------------
+
+
+def test_collection_with_unknown_schedule(client, user):
+    response = client.post("/api/points", json=collection_payload(schedule=None, schedule_unknown=True), headers=user.headers)
+
+    assert response.status_code == 201
+    assert response.json()["schedule"] is None
+    assert response.json()["schedule_unknown"] is True
+
+
+def test_unknown_schedule_conflicts_with_hours(client, user):
+    response = client.post("/api/points", json=collection_payload(schedule_unknown=True), headers=user.headers)
+
+    assert response.status_code == 422
+    assert "Якщо графік невідомий, не вказуйте години роботи" in [err["msg"] for err in response.json()["detail"]]
+
+
+def test_unknown_schedule_only_for_collection_points(client, user):
+    response = client.post("/api/points", json=problem_payload(schedule_unknown=True), headers=user.headers)
+
+    assert response.status_code == 422
+
+
+def test_schedule_unknown_defaults_to_false_and_can_be_updated(client, create_point, user):
+    point = create_point(collection_payload(schedule=None))
+    assert point["schedule_unknown"] is False
+
+    updated = client.patch(f"/api/points/{point['id']}", json={"schedule_unknown": True}, headers=user.headers).json()
+    assert updated["schedule_unknown"] is True
+
+    switched = client.patch(f"/api/points/{point['id']}", json={"type": "eco_problem", "problem_kind": "other"}, headers=user.headers)
+    assert switched.status_code == 200
+    assert switched.json()["schedule_unknown"] is False

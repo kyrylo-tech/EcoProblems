@@ -38,7 +38,7 @@ export const CommentsPanel = () => {
 
     return (
         <div className="flex flex-col gap-4">
-            <ButtonGroup aria-label="Видимість" selectedKeys={[visibility]} disallowEmptySelection onSelectionChange={(keys) => setVisibility([...keys][0] as Visibility)}>
+            <ButtonGroup size="sm" aria-label="Видимість" selectedKeys={[visibility]} disallowEmptySelection onSelectionChange={(keys) => setVisibility([...keys][0] as Visibility)}>
                 <ButtonGroupItem id="all">Усі</ButtonGroupItem>
                 <ButtonGroupItem id="visible">Опубліковані</ButtonGroupItem>
                 <ButtonGroupItem id="hidden">Приховані</ButtonGroupItem>

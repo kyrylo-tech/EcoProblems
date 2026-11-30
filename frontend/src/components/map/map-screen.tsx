@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { MarkerPin01, NavigationPointer01, Plus, SearchLg, XClose } from "@untitledui/icons";
+import { MarkerPin01, NavigationPointer01, SearchLg, XClose } from "@untitledui/icons";
 import dynamic from "next/dynamic";
 import { EmptyState } from "@/components/application/empty-state/empty-state";
 import { Badge } from "@/components/base/badges/badges";
@@ -103,6 +103,14 @@ export function MapScreen({ catalog, initial }: { catalog: Catalog | null; initi
         };
     }, [params, reloadKey]);
 
+    // A point opened via ?point= : scroll the list to it once the results arrive
+    const scrolledToInitial = useRef(false);
+    useEffect(() => {
+        if (scrolledToInitial.current || selectedId === null || points.length === 0) return;
+        scrolledToInitial.current = true;
+        listRef.current?.querySelector(`[data-point-id="${selectedId}"]`)?.scrollIntoView({ block: "center" });
+    }, [points, selectedId]);
+
     const selectPoint = (id: number) => {
         setSelectedId(id);
         listRef.current?.querySelector(`[data-point-id="${id}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -146,21 +154,18 @@ export function MapScreen({ catalog, initial }: { catalog: Catalog | null; initi
     const problemLabel = (value: string | null) => (value ? (catalog?.eco_problem_kinds.find((k) => k.value === value)?.label ?? value) : null);
 
     return (
-        <div className="bg-secondary py-6 md:py-10">
+        <div className="bg-primary py-6 md:py-10">
             <div className="mx-auto flex w-full max-w-container flex-col gap-5 px-4 md:px-8">
                 <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                     <div>
                         <h1 className="text-display-xs font-semibold text-primary md:text-display-sm">Карта</h1>
                         <p className="mt-1 text-md text-tertiary">Пункти прийому вторсировини та екологічні проблеми по всій Україні.</p>
                     </div>
-                    <Button iconLeading={Plus} href="/points/new" className="shrink-0">
-                        Додати точку
-                    </Button>
                 </div>
 
                 {/* Filters */}
                 <div className="flex flex-col gap-3 rounded-2xl bg-primary p-3 shadow-xs ring-1 ring-secondary md:p-4 lg:flex-row lg:items-center">
-                    <ButtonGroup aria-label="Тип точок" selectedKeys={[type]} disallowEmptySelection onSelectionChange={(keys) => setType([...keys][0] as MapTypeFilter)} className="max-w-full shrink-0 overflow-x-auto">
+                    <ButtonGroup size="sm" aria-label="Тип точок" selectedKeys={[type]} disallowEmptySelection onSelectionChange={(keys) => setType([...keys][0] as MapTypeFilter)} className="max-w-full shrink-0 overflow-x-auto">
                         <ButtonGroupItem id="all">Усі</ButtonGroupItem>
                         <ButtonGroupItem id="collection">Пункти прийому</ButtonGroupItem>
                         <ButtonGroupItem id="eco_problem">Екопроблеми</ButtonGroupItem>
@@ -199,7 +204,7 @@ export function MapScreen({ catalog, initial }: { catalog: Catalog | null; initi
                             {near ? "Скинути «поруч»" : "Поруч зі мною"}
                         </Button>
                         {hasFilters && (
-                            <Button color="link-gray" size="sm" onClick={resetFilters} className="whitespace-nowrap">
+                            <Button color="link-gray" size="sm" onClick={resetFilters} className="self-center whitespace-nowrap">
                                 Скинути фільтри
                             </Button>
                         )}
@@ -299,6 +304,7 @@ export function MapScreen({ catalog, initial }: { catalog: Catalog | null; initi
                     <div className="relative order-1 h-[60vh] min-h-90 overflow-hidden rounded-2xl shadow-xs ring-1 ring-secondary lg:order-2 lg:h-auto">
                         <InteractiveMap
                             points={points}
+                            catalog={catalog}
                             selectedId={selectedId}
                             onSelectPoint={(point) => selectPoint(point.id)}
                             userLocation={near}
@@ -306,7 +312,7 @@ export function MapScreen({ catalog, initial }: { catalog: Catalog | null; initi
                             fitToPoints={!near && selectedId === null}
                             className="h-full min-h-0"
                         />
-                        <div className="pointer-events-none absolute bottom-3 left-3 z-[400] flex gap-3 rounded-lg bg-primary/90 px-3 py-2 text-xs font-medium text-secondary shadow-sm ring-1 ring-secondary">
+                        <div className="pointer-events-none absolute bottom-8 left-3 z-[400] flex gap-3 rounded-lg bg-primary/90 px-3 py-2 text-xs font-medium text-secondary shadow-sm ring-1 ring-secondary">
                             <span className="inline-flex items-center gap-1.5">
                                 <span className="size-2.5 rounded-full bg-brand-solid" /> Пункти прийому
                             </span>

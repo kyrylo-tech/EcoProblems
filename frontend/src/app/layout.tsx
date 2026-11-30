@@ -42,7 +42,7 @@ export default async function RootLayout({
                 <RouteProvider>
                     <Theme>
                         <div className="flex min-h-dvh flex-col">
-                            <Header user={user} />
+                            <Header user={user} isFloating className="sticky top-0 z-50 bg-primary/70 backdrop-blur-lg md:h-22 md:py-3 max-md:border-b max-md:border-secondary max-md:bg-primary" />
                             <main className="flex-1">{children}</main>
                             <FooterLarge02 />
                         </div>

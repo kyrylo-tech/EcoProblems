@@ -148,7 +148,7 @@ def update_point(
         current["city"] = None
         current["street"] = None
     if changes.get("type") == PointType.ECO_PROBLEM:
-        current.update(accepted_waste=[], schedule=None)
+        current.update(accepted_waste=[], schedule=None, schedule_unknown=False)
     elif changes.get("type") == PointType.COLLECTION:
         current["problem_kind"] = None
 

@@ -5,7 +5,7 @@ import { ADD_POINT_HREF } from "@/components/marketing/header-navigation/header"
 
 export const BusinessCtaSection = () => {
     return (
-        <section id="business" className="scroll-mt-18 bg-primary py-16 md:py-24">
+        <section id="business" className="scroll-mt-24 bg-primary py-16 md:py-24">
             <div className="mx-auto max-w-container px-4 md:px-8">
                 <div className="flex flex-col items-center rounded-2xl bg-brand-section px-6 py-10 text-center lg:p-16">
                     <h2 className="text-display-sm font-semibold text-primary_on-brand xl:text-display-md">Керуєте пунктом прийому?</h2>

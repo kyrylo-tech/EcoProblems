@@ -104,6 +104,8 @@ export const PointDetailsSlideout = ({ point, catalog, onClose, actions }: Point
                                                         ];
                                                     })}
                                                 </span>
+                                            ) : point.schedule_unknown ? (
+                                                "Невідомо"
                                             ) : (
                                                 "Без обмежень (цілодобово)"
                                             )}

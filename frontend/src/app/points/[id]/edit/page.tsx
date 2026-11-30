@@ -23,7 +23,7 @@ export default async function EditPointPage({ params }: { params: Promise<{ id: 
     if (!isAdmin && point.author.id !== user.id) redirect(`/points/${id}`);
 
     return (
-        <div className="bg-secondary py-10 md:py-14">
+        <div className="bg-primary py-10 md:py-14">
             <div className="mx-auto w-full max-w-3xl px-4 md:px-8">
                 <Button color="link-gray" size="sm" iconLeading={<ArrowLeft data-icon />} href={`/points/${point.id}`}>
                     До точки

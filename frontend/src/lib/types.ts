@@ -92,6 +92,8 @@ export interface PointSummary {
     problem_kind: EcoProblemKind | null;
     accepted_waste: WasteKind[];
     schedule: Schedule;
+    /** Collection point whose working hours are unknown (schedule is null). */
+    schedule_unknown: boolean;
     cover_photo_url: string | null;
     created_at: string;
     distance_km: number | null;

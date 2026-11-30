@@ -119,7 +119,7 @@ export const PointsPanel = ({ catalog, onChanged }: PointsPanelProps) => {
     return (
         <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-                <ButtonGroup
+                <ButtonGroup size="sm"
                     aria-label="Статус"
                     selectedKeys={[status]}
                     disallowEmptySelection

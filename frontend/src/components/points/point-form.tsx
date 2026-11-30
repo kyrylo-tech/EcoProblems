@@ -1,7 +1,7 @@
 "use client";
 
 import { type ChangeEvent, type FC, type FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
-import { AlertTriangle, ImagePlus, LogIn01, MarkerPin01, NavigationPointer01, Recording01, RefreshCw01, Trash01 } from "@untitledui/icons";
+import { AlertTriangle, ChevronDown, ImagePlus, LogIn01, MarkerPin01, NavigationPointer01, Recording01, RefreshCw01, Trash01 } from "@untitledui/icons";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { Radio as AriaRadio, RadioGroup as AriaRadioGroup } from "react-aria-components";
@@ -137,7 +137,9 @@ export const PointForm = ({ catalog, isAuthenticated, point, isAdmin = false }: 
     const [addressState, setAddressState] = useState<"idle" | "loading" | "done" | "failed">("idle");
     const [problemKind, setProblemKind] = useState<string>(point?.problem_kind ?? "");
     const [acceptedWaste, setAcceptedWaste] = useState<WasteKind[]>(point?.accepted_waste ?? []);
-    const [isAlwaysOpen, setIsAlwaysOpen] = useState(point ? point.schedule === null : true);
+    const [scheduleMode, setScheduleMode] = useState<"always" | "hours" | "unknown">(
+        point?.schedule_unknown ? "unknown" : point?.schedule ? "hours" : "always",
+    );
     const [schedule, setSchedule] = useState<WeeklySchedule>((point?.schedule as WeeklySchedule | null) ?? DEFAULT_SCHEDULE);
 
     const [existingPhotos, setExistingPhotos] = useState<PointPhoto[]>(point?.photos ?? []);
@@ -148,6 +150,7 @@ export const PointForm = ({ catalog, isAuthenticated, point, isAdmin = false }: 
     const [formError, setFormError] = useState<string | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isLocating, setIsLocating] = useState(false);
+    const [showCoordinates, setShowCoordinates] = useState(false);
     const [saved, setSaved] = useState<{ id: number; photoError: string | null } | null>(null);
 
     // Address suggestion from coordinates (GET /api/geo/reverse), unless the user typed their own
@@ -227,7 +230,7 @@ export const PointForm = ({ catalog, isAuthenticated, point, isAdmin = false }: 
         if (!isValidCoordinate(latitude, longitude)) return "Позначте місце на карті або введіть координати.";
         if (type === "eco_problem" && !problemKind) return "Оберіть вид екологічної проблеми.";
         if (type === "collection" && acceptedWaste.length === 0) return "Оберіть хоча б один вид вторсировини.";
-        if (type === "collection" && !isAlwaysOpen) {
+        if (type === "collection" && scheduleMode === "hours") {
             const days = WEEKDAYS.filter((day) => schedule[day]);
             if (days.length === 0) return "Оберіть хоча б один робочий день або режим «цілодобово».";
             if (days.some((day) => !schedule[day]?.opens || !schedule[day]?.closes || schedule[day]!.closes <= schedule[day]!.opens))
@@ -252,7 +255,8 @@ export const PointForm = ({ catalog, isAuthenticated, point, isAdmin = false }: 
             street: street.trim() || null,
             problem_kind: type === "eco_problem" ? problemKind : null,
             accepted_waste: type === "collection" ? acceptedWaste : [],
-            schedule: type === "collection" && !isAlwaysOpen ? schedule : null,
+            schedule: type === "collection" && scheduleMode === "hours" ? schedule : null,
+            schedule_unknown: type === "collection" && scheduleMode === "unknown",
         };
 
         setIsSubmitting(true);
@@ -393,13 +397,24 @@ export const PointForm = ({ catalog, isAuthenticated, point, isAdmin = false }: 
                         </Button>
                     )}
                 </div>
-                <details className="text-sm text-tertiary">
-                    <summary className="cursor-pointer font-medium text-secondary">Ввести координати вручну</summary>
-                    <div className="mt-3 grid gap-4 md:grid-cols-2">
+                <div className="flex flex-col gap-3">
+                    <Button
+                        color="link-gray"
+                        size="sm"
+                        iconTrailing={<ChevronDown data-icon className={cx("transition duration-100 ease-linear", showCoordinates && "rotate-180")} />}
+                        aria-expanded={showCoordinates}
+                        onClick={() => setShowCoordinates((open) => !open)}
+                        className="self-start"
+                    >
+                        Ввести координати вручну
+                    </Button>
+                    {showCoordinates && (
+                    <div className="grid gap-4 md:grid-cols-2">
                         <Input label="Широта" inputMode="decimal" value={latitude} onChange={(v) => (setLatitude(v), setAddressTouched(false))} placeholder="50.4501" />
                         <Input label="Довгота" inputMode="decimal" value={longitude} onChange={(v) => (setLongitude(v), setAddressTouched(false))} placeholder="30.5234" />
                     </div>
-                </details>
+                    )}
+                </div>
             </Section>
 
             <Section step={3} title="Опишіть" description={type === "eco_problem" ? "Що сталося і що саме потрібно виправити." : "Назва пункту й корисні деталі для відвідувачів."}>
@@ -453,11 +468,12 @@ export const PointForm = ({ catalog, isAuthenticated, point, isAdmin = false }: 
 
             {type === "collection" && (
                 <Section step={4} title="Графік роботи">
-                    <RadioGroup aria-label="Режим роботи" value={isAlwaysOpen ? "always" : "schedule"} onChange={(value) => setIsAlwaysOpen(value === "always")} className="gap-3">
+                    <RadioGroup aria-label="Режим роботи" value={scheduleMode} onChange={(value) => setScheduleMode(value as typeof scheduleMode)} className="gap-3">
                         <RadioButton value="always" label="Працює цілодобово" hint="Наприклад, контейнер на вулиці" />
-                        <RadioButton value="schedule" label="Працює за графіком" />
+                        <RadioButton value="hours" label="Працює за графіком" />
+                        <RadioButton value="unknown" label="Невідомо" hint="Графік можна буде додати пізніше або уточнити в коментарях" />
                     </RadioGroup>
-                    {!isAlwaysOpen && (
+                    {scheduleMode === "hours" && (
                         <div className="flex flex-col gap-3">
                             {catalog.weekdays.map((day) => {
                                 const hours = schedule[day.value];

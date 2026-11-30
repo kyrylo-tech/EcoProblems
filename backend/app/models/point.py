@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
-from sqlalchemy import JSON, Boolean, Float, ForeignKey, Index, Integer, String, Text
+from sqlalchemy import JSON, Boolean, Float, ForeignKey, Index, Integer, String, Text, false
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base, TimestampMixin, UTCDateTime, enum_column
@@ -34,6 +34,8 @@ class Point(TimestampMixin, Base):
     # Only for type=collection. JSON {"mon": {"opens": "08:00", "closes": "20:00"} | null, ...};
     # NULL means "no restrictions" (24/7)
     schedule: Mapped[dict[str, Any] | None] = mapped_column(JSON)
+    # Only for type=collection: the author doesn't know the hours (schedule stays NULL)
+    schedule_unknown: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
 
     # Moderation
     status: Mapped[PointStatus] = mapped_column(enum_column(PointStatus), default=PointStatus.PENDING)

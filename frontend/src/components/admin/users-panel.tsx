@@ -46,7 +46,7 @@ export const UsersPanel = ({ currentUserId }: { currentUserId: number }) => {
     return (
         <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                <ButtonGroup aria-label="Роль" selectedKeys={[role]} disallowEmptySelection onSelectionChange={(keys) => setRole([...keys][0] as RoleFilter)}>
+                <ButtonGroup size="sm" aria-label="Роль" selectedKeys={[role]} disallowEmptySelection onSelectionChange={(keys) => setRole([...keys][0] as RoleFilter)}>
                     <ButtonGroupItem id="all">Усі</ButtonGroupItem>
                     <ButtonGroupItem id="admin">Адміністратори</ButtonGroupItem>
                     <ButtonGroupItem id="user">Користувачі</ButtonGroupItem>

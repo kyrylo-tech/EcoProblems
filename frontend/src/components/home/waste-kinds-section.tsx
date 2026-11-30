@@ -1,13 +1,13 @@
-import { ArrowRight } from "@untitledui/icons";
+import { ArrowRight, CheckCircle, XCircle } from "@untitledui/icons";
 import { Button } from "@/components/base/buttons/button";
-import { FeatureTextFeaturedIconCard } from "@/components/marketing/features/base-components/feature-text";
+import { FeaturedIcon } from "@/components/foundations/featured-icon/featured-icon";
 import type { WasteKindOption } from "@/lib/types";
 import { wasteKindIcons } from "./icons";
 
-/** Untitled UI `features-icon-cards-01`: what each waste kind includes, with a jump to matching points on the map. */
+/** What each waste kind includes (from /api/catalog), with a jump to matching points on the map. */
 export const WasteKindsSection = ({ wasteKinds }: { wasteKinds: WasteKindOption[] }) => {
     return (
-        <section id="waste" className="scroll-mt-18 bg-primary py-16 md:py-24">
+        <section id="waste" className="scroll-mt-24 bg-primary py-16 md:py-24">
             <div className="mx-auto w-full max-w-container px-4 md:px-8">
                 <div className="flex w-full max-w-3xl flex-col">
                     <span className="text-sm font-semibold text-brand-secondary md:text-md">Що здавати</span>
@@ -17,40 +17,48 @@ export const WasteKindsSection = ({ wasteKinds }: { wasteKinds: WasteKindOption[
                     </p>
                 </div>
 
-                <div className="mt-12 md:mt-16">
-                    {wasteKinds.length === 0 ? (
-                        <p className="text-md text-tertiary">Не вдалося завантажити перелік вторсировини. Спробуйте оновити сторінку.</p>
-                    ) : (
-                        <ul className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                            {wasteKinds.map((kind) => (
-                                <li key={kind.value} className="flex *:flex-1">
-                                    <FeatureTextFeaturedIconCard
-                                        icon={wasteKindIcons[kind.value]}
-                                        title={kind.label}
-                                        subtitle={kind.description}
-                                        footer={
-                                            <div className="flex flex-col gap-4">
-                                                <dl className="flex flex-col gap-3 text-sm">
-                                                    <div>
-                                                        <dt className="font-semibold text-success-primary">Приймають</dt>
-                                                        <dd className="mt-0.5 text-tertiary">{kind.accepted}</dd>
-                                                    </div>
-                                                    <div>
-                                                        <dt className="font-semibold text-error-primary">Не приймають</dt>
-                                                        <dd className="mt-0.5 text-tertiary">{kind.not_accepted}</dd>
-                                                    </div>
-                                                </dl>
-                                                <Button color="link-color" size="lg" iconTrailing={ArrowRight} href={`/map?type=collection&waste=${kind.value}`} className="self-start">
-                                                    Знайти пункти на карті
-                                                </Button>
+                {wasteKinds.length === 0 ? (
+                    <p className="mt-12 text-md text-tertiary">Не вдалося завантажити перелік вторсировини. Спробуйте оновити сторінку.</p>
+                ) : (
+                    <ul className="mt-12 grid grid-cols-1 gap-6 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
+                        {wasteKinds.map((kind) => (
+                            <li key={kind.value} className="flex">
+                                <article className="flex w-full flex-col rounded-2xl bg-primary p-5 shadow-xs ring-1 ring-secondary ring-inset md:p-6">
+                                    <div className="flex items-start gap-4">
+                                        <FeaturedIcon icon={wasteKindIcons[kind.value]} size="lg" color="brand" theme="light" className="shrink-0" />
+                                        <div className="min-w-0">
+                                            <h3 className="text-lg font-semibold text-primary">{kind.label}</h3>
+                                            <p className="mt-1 text-md text-tertiary">{kind.description}</p>
+                                        </div>
+                                    </div>
+
+                                    <dl className="mt-6 flex flex-col gap-4 border-t border-secondary pt-5">
+                                        <div className="flex gap-3">
+                                            <CheckCircle className="mt-0.5 size-5 shrink-0 text-fg-success-secondary" aria-hidden="true" />
+                                            <div>
+                                                <dt className="text-sm font-semibold text-primary">Приймають</dt>
+                                                <dd className="mt-0.5 text-sm text-tertiary">{kind.accepted}</dd>
                                             </div>
-                                        }
-                                    />
-                                </li>
-                            ))}
-                        </ul>
-                    )}
-                </div>
+                                        </div>
+                                        <div className="flex gap-3">
+                                            <XCircle className="mt-0.5 size-5 shrink-0 text-fg-error-secondary" aria-hidden="true" />
+                                            <div>
+                                                <dt className="text-sm font-semibold text-primary">Не приймають</dt>
+                                                <dd className="mt-0.5 text-sm text-tertiary">{kind.not_accepted}</dd>
+                                            </div>
+                                        </div>
+                                    </dl>
+
+                                    <div className="mt-auto pt-6">
+                                        <Button color="secondary" size="md" iconTrailing={ArrowRight} href={`/map?type=collection&waste=${kind.value}`} className="w-full">
+                                            Знайти пункти на карті
+                                        </Button>
+                                    </div>
+                                </article>
+                            </li>
+                        ))}
+                    </ul>
+                )}
             </div>
         </section>
     );

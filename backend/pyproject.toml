@@ -1,5 +1,5 @@
 [project]
-name = "ecoguard-backend"
+name = "eco-guard-backend"
 version = "0.1.0"
 requires-python = ">=3.12"
 

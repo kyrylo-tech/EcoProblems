@@ -20,7 +20,7 @@ const policyLinks = [
 
 export const InformationPage = ({ title, introduction, sections }: InformationPageProps) => {
     return (
-        <article className="bg-secondary py-12 md:py-16">
+        <article className="bg-primary py-12 md:py-16">
             <div className="mx-auto w-full max-w-4xl px-4 md:px-8">
                 <nav aria-label="Навігаційний шлях" className="mb-8">
                     <Button color="link-gray" size="sm" href="/">

@@ -76,6 +76,9 @@ class PointFields(InputSchema):
     schedule: Schedule | None = Field(
         default=None, description="Лише для type=collection. null — працює без обмежень (цілодобово)"
     )
+    schedule_unknown: bool = Field(
+        default=False, description="Лише для type=collection: графік невідомий (тоді schedule має бути null)"
+    )
 
     @model_validator(mode="after")
     def _check_type_specific_fields(self) -> Self:
@@ -85,13 +88,15 @@ class PointFields(InputSchema):
                 raise ValueError("Для екопроблеми вкажіть вид проблеми (problem_kind)")
             if self.accepted_waste:
                 raise ValueError("Види вторсировини вказуються лише для пунктів прийому")
-            if self.schedule is not None:
+            if self.schedule is not None or self.schedule_unknown:
                 raise ValueError("Графік роботи вказується лише для пунктів прийому")
         else:
             if not self.accepted_waste:
                 raise ValueError("Вкажіть, яку вторсировину приймає пункт (accepted_waste)")
             if self.problem_kind is not None:
                 raise ValueError("Вид екопроблеми вказується лише для екопроблем")
+            if self.schedule_unknown and self.schedule is not None:
+                raise ValueError("Якщо графік невідомий, не вказуйте години роботи")
         return self
 
 
@@ -112,6 +117,7 @@ class PointUpdate(InputSchema):
     problem_kind: EcoProblemKind | None = None
     accepted_waste: list[WasteKind] | None = None
     schedule: Schedule | None = None
+    schedule_unknown: bool | None = None
 
 
 class RejectIn(InputSchema):
@@ -145,6 +151,7 @@ class PointSummary(Schema):
     problem_kind: EcoProblemKind | None
     accepted_waste: list[WasteKind]
     schedule: Schedule | None
+    schedule_unknown: bool = False
     photos: list[PhotoOut] = Field(exclude=True)
     created_at: datetime
     distance_km: float | None = Field(default=None, description="Лише якщо передано near_lat/near_lng")

@@ -14,7 +14,7 @@ export const EcoProblemsSection = ({ problemKinds }: { problemKinds: EcoProblemK
     const featured = FEATURED.map((value) => problemKinds.find((kind) => kind.value === value)).filter((kind) => kind !== undefined);
 
     return (
-        <section id="problems" className="scroll-mt-18 bg-primary py-16 md:py-24">
+        <section id="problems" className="scroll-mt-24 bg-primary py-16 md:py-24">
             <div className="mx-auto w-full max-w-container px-4 md:px-8">
                 <div className="grid grid-cols-1 gap-12 md:gap-16 lg:grid-cols-3">
                     <div className="flex max-w-3xl flex-col items-start lg:col-span-1">

@@ -15,7 +15,7 @@ const steps: ProgressFeaturedIconType[] = [
 
 export const HowItWorksSection = () => {
     return (
-        <section id="how" className="scroll-mt-18 bg-secondary py-16 md:py-24">
+        <section id="how" className="scroll-mt-24 bg-primary py-16 md:py-24">
             <div className="mx-auto w-full max-w-container px-4 md:px-8">
                 <div className="mx-auto flex w-full max-w-3xl flex-col items-center text-center">
                     <span className="text-sm font-semibold text-brand-secondary md:text-md">Як це працює</span>

@@ -57,6 +57,7 @@ def apply_fields(point: Point, data: PointFields) -> None:
     point.problem_kind = data.problem_kind
     point.accepted_waste = data.accepted_waste
     point.schedule = data.schedule.model_dump(mode="json") if data.schedule else None
+    point.schedule_unknown = data.schedule_unknown
 
 
 def fill_address(data: PointFields, geocoder: Geocoder) -> PointFields:

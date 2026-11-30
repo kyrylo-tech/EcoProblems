@@ -17,7 +17,7 @@ interface HomeScreenProps {
 /** Landing: overview + entry points. Searching and filtering happen on /map. */
 export const HomeScreen = ({ stats, catalog, points }: HomeScreenProps) => (
     <>
-        <HeroSection points={points} wasteKinds={catalog?.waste_kinds ?? []} />
+        <HeroSection points={points} catalog={catalog} />
         <MetricsSection stats={stats} />
         <WasteKindsSection wasteKinds={catalog?.waste_kinds ?? []} />
         <EcoProblemsSection problemKinds={catalog?.eco_problem_kinds ?? []} />

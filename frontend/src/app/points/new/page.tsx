@@ -10,7 +10,7 @@ export default async function NewPointPage() {
     const [user, catalog] = await Promise.all([getCurrentUser(), fetchBackend<Catalog>("/catalog")]);
 
     return (
-        <div className="bg-secondary py-10 md:py-14">
+        <div className="bg-primary py-10 md:py-14">
             <div className="mx-auto w-full max-w-3xl px-4 md:px-8">
                 <div className="mb-8">
                     <h1 className="text-display-xs font-semibold text-primary md:text-display-sm">Додати точку</h1>

@@ -97,6 +97,8 @@ input[type="search"]::-webkit-search-cancel-button {
 
 .leaflet-container {
     font-family: var(--font-body);
+    /* Keep Leaflet's panes/controls (z-index up to 1000) below the sticky header */
+    isolation: isolate;
 }
 
 .point-map-marker {
@@ -138,7 +140,98 @@ input[type="search"]::-webkit-search-cancel-button {
     box-shadow: 0 0 0 5px rgb(37 99 235 / 25%), 0 2px 8px rgb(16 24 40 / 35%);
 }
 
+/* Map popup as an Untitled UI card (leaflet.css is unlayered, so restore our utilities inside it) */
+.point-map-popup .leaflet-popup-content-wrapper {
+    padding: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    box-shadow: var(--shadow-lg);
+    outline: 1px solid var(--color-border-secondary_alt);
+}
+
 .point-map-popup .leaflet-popup-content {
-    margin: 14px;
-    min-width: 190px;
+    width: 272px !important;
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.leaflet-container .point-map-popup .leaflet-popup-content :is(a, p) {
+    margin: revert-layer;
+    color: revert-layer;
+}
+
+.point-map-popup .leaflet-popup-tip {
+    background: var(--color-bg-primary);
+    box-shadow: none;
+}
+
+.leaflet-container .point-map-popup a.leaflet-popup-close-button {
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--color-bg-primary);
+    color: var(--color-fg-quaternary);
+    font: 20px/28px var(--font-body);
+}
+
+/* Only Ukraine: dim everything outside its border */
+.ukraine-mask {
+    fill: var(--color-bg-primary);
+    fill-opacity: 0.88;
+    stroke: none;
+}
+
+.ukraine-outline {
+    fill: none;
+    stroke: var(--color-fg-brand-primary);
+    stroke-width: 2;
+    stroke-opacity: 0.8;
+}
+
+/* OpenStreetMap tiles are light-only: invert them in dark mode (markers and popups are not tiles) */
+.dark-mode .leaflet-tile {
+    filter: invert(1) hue-rotate(180deg) brightness(0.88) contrast(0.92) saturate(0.55);
+}
+
+/* Leaflet chrome in theme colours (both themes) */
+.leaflet-container {
+    background: var(--color-bg-secondary);
+}
+
+.leaflet-container .leaflet-bar {
+    overflow: hidden;
+    border: 1px solid var(--color-border-secondary);
+    border-radius: 8px;
+    box-shadow: var(--shadow-xs);
+}
+
+.leaflet-container .leaflet-bar a,
+.leaflet-container .leaflet-bar a:hover {
+    border-bottom-color: var(--color-border-secondary);
+    background: var(--color-bg-primary);
+    color: var(--color-fg-secondary);
+}
+
+.leaflet-container .leaflet-bar a:hover {
+    background: var(--color-bg-primary_hover);
+}
+
+.leaflet-container .leaflet-bar a.leaflet-disabled {
+    background: var(--color-bg-secondary);
+    color: var(--color-fg-quaternary);
+}
+
+.leaflet-container .leaflet-control-attribution {
+    background: color-mix(in srgb, var(--color-bg-primary) 85%, transparent);
+    color: var(--color-text-tertiary);
+}
+
+.leaflet-container .leaflet-control-attribution a {
+    color: var(--color-text-secondary);
 }

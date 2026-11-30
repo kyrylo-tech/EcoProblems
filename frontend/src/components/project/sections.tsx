@@ -38,7 +38,7 @@ interface SectionProps {
 }
 
 export const Section = ({ id, eyebrow, title, description, muted, centered, children }: SectionProps) => (
-    <section id={id} className={cx("scroll-mt-18 py-16 md:py-24", muted ? "bg-secondary" : "bg-primary")}>
+    <section id={id} className={cx("scroll-mt-24 py-16 md:py-24", "bg-primary")}>
         <div className="mx-auto w-full max-w-container px-4 md:px-8">
             <div className={cx("flex w-full max-w-3xl flex-col", centered && "mx-auto items-center text-center")}>
                 {eyebrow && <span className="text-sm font-semibold text-brand-secondary md:text-md">{eyebrow}</span>}
