@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Eco Guard — презентація</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans:wght@400;500;600;700;800;900&display=block" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root {
+    --cream: #f5f0e6;
+    --cream-2: #ebe4d4;
+    --line: #cfc7b6;
+    --ink: #1c1c1f;
+    --muted: #5f5c55;
+    --blue: #2141d1;
+    --blue-soft: #d9def7;
+    --yellow: #ffc233;
+    --red: #c8412b;
+    --green: #157a3c;
+    /* site palette (Tailwind v4 green, Untitled UI brand) */
+    --g50: #f0fdf4; --g100: #dcfce7; --g200: #b9f8cf; --g300: #7bf1a8; --g400: #05df72;
+    --g500: #00c950; --g600: #00a63e; --g700: #008236; --g800: #016630; --g900: #0d542b;
+}
+@page { size: 1920px 1080px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #9a978f; }
+body {
+    font-family: "Noto Sans", sans-serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+.slide {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: var(--cream);
+    break-after: page;
+}
+.slide:last-child { break-after: auto; }
+@media screen { .slide { margin: 0 auto 32px; } }
+
+/* ---------- shared pieces ---------- */
+.pill {
+    display: inline-flex; align-items: center;
+    height: 62px; padding: 0 30px; border-radius: 999px;
+    background: var(--blue); color: #fff;
+    font-size: 34px; font-weight: 700; letter-spacing: -0.005em;
+}
+.pill.red { background: var(--red); }
+.pill.yellow { background: var(--yellow); color: var(--ink); }
+.title {
+    margin-top: 26px;
+    font-size: 84px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
+}
+mark {
+    background: var(--yellow); color: #111;
+    padding: 0 .14em .04em; border-radius: .12em;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.head { position: absolute; left: 120px; top: 90px; }
+.page { position: absolute; right: 64px; bottom: 40px; font-size: 24px; font-weight: 600; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.chip {
+    display: inline-flex; align-items: center; height: 46px; padding: 0 20px;
+    border-radius: 999px; background: #fff; border: 2px solid var(--ink);
+    font-size: 21px; font-weight: 700; white-space: nowrap;
+}
+
+/* browser + phone frames for screenshots */
+.browser {
+    position: absolute; overflow: hidden; background: #fff; border-radius: 20px;
+    box-shadow: 0 28px 70px rgba(28, 28, 31, .22), 0 0 0 1px rgba(28, 28, 31, .10);
+}
+.browser .bar {
+    display: flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px;
+    background: #eef0f3; border-bottom: 1px solid #dfe2e7;
+}
+.browser .bar i { width: 13px; height: 13px; border-radius: 50%; background: #ff5f57; }
+.browser .bar i:nth-child(2) { background: #febc2e; }
+.browser .bar i:nth-child(3) { background: #28c840; }
+.browser .bar span {
+    margin-left: 18px; flex: 0 1 460px; height: 28px; border-radius: 8px; background: #fff;
+    display: flex; align-items: center; padding: 0 14px;
+    font-family: Inter, sans-serif; font-size: 15px; color: #667085;
+}
+.browser.dark { background: #0c0c0d; box-shadow: 0 28px 70px rgba(0, 0, 0, .35), 0 0 0 1px rgba(255, 255, 255, .08); }
+.browser.dark .bar { background: #1d1d20; border-bottom-color: #2c2c30; }
+.browser.dark .bar span { background: #2a2a2e; color: #a4a7ae; }
+.browser .shot { overflow: hidden; }
+.browser .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+.phone {
+    position: absolute; padding: 11px; border-radius: 46px; background: #121214;
+    box-shadow: 0 28px 70px rgba(28, 28, 31, .30);
+}
+.phone img { display: block; width: 100%; aspect-ratio: 500 / 1040; object-fit: cover; object-position: top; border-radius: 36px; }
+
+/* ---------- 1. intro ---------- */
+.s-intro .panel { position: absolute; top: 0; right: 0; bottom: 0; width: 780px; background: var(--blue); }
+.s-intro .sun { position: absolute; top: 70px; right: 90px; width: 190px; height: 190px; border-radius: 50%; background: var(--yellow); }
+.s-intro .left { position: absolute; left: 120px; top: 96px; bottom: 76px; width: 860px; display: flex; flex-direction: column; }
+.logo { display: inline-flex; align-items: center; gap: 18px; font-size: 40px; font-weight: 800; letter-spacing: -0.01em; }
+.logo svg { width: 76px; height: 76px; }
+.s-intro .main { margin: auto 0; }
+.s-intro h1 { margin-top: 30px; font-size: 150px; font-weight: 800; line-height: 1; letter-spacing: -0.035em; }
+.s-intro .sub { margin-top: 34px; max-width: 800px; font-size: 44px; font-weight: 700; line-height: 1.24; }
+.s-intro .foot { font-size: 24px; font-weight: 600; color: var(--muted); }
+
+/* ---------- 2. team ---------- */
+.s-team .bar-line { width: 110px; height: 10px; border-radius: 6px; background: var(--blue); margin-top: 40px; }
+.s-team .lead { margin-top: 34px; width: 520px; font-size: 28px; line-height: 1.4; color: var(--muted); font-weight: 500; }
+.team { position: absolute; left: 780px; right: 120px; top: 96px; list-style: none; }
+.team li { display: flex; align-items: center; gap: 28px; height: 108px; border-bottom: 2px solid var(--line); }
+.team .n { flex: none; display: grid; place-items: center; width: 86px; height: 78px; border-radius: 10px; background: var(--blue-soft); font-size: 36px; font-weight: 700; }
+.team .av { flex: none; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; overflow: hidden; background: var(--blue); color: #fff; font-size: 26px; font-weight: 700; }
+.team .av img { width: 100%; height: 100%; object-fit: cover; }
+.team .name { font-size: 40px; font-weight: 700; letter-spacing: -0.01em; }
+
+/* ---------- 3. analogs ---------- */
+.cmp { position: absolute; left: 120px; right: 120px; top: 410px; border-collapse: separate; border-spacing: 0; width: 1680px; }
+.cmp th { text-align: left; padding: 0 30px 20px; font-size: 28px; font-weight: 700; border-bottom: 3px solid var(--line); }
+.cmp td { padding: 26px 30px; font-size: 30px; line-height: 1.38; vertical-align: top; border-bottom: 3px solid var(--line); }
+.cmp td:first-child { font-weight: 700; width: 380px; }
+.cmp td:nth-child(2) { width: 700px; }
+.cmp tr.ours td { background: var(--green); color: #fff; border-bottom: 0; }
+.cmp tr.ours td:last-child { font-weight: 700; border-radius: 0 16px 16px 0; }
+.cmp tr.ours td:first-child { border-radius: 16px 0 0 16px; }
+.s-cmp .note { position: absolute; left: 120px; bottom: 96px; width: 1300px; font-size: 30px; line-height: 1.4; font-weight: 500; color: var(--muted); }
+.s-cmp .note b { color: var(--ink); }
+
+/* ---------- 4. concept ---------- */
+.s-concept .items { position: absolute; left: 120px; top: 470px; width: 680px; list-style: none; }
+.s-concept .items li { padding: 26px 0; font-size: 34px; line-height: 1.34; border-bottom: 3px solid var(--red); }
+.s-concept .items li:last-child { border-bottom: 0; }
+.s-concept .items b { font-weight: 800; }
+.goal {
+    position: absolute; left: 900px; top: 740px; width: 900px;
+    padding: 34px 40px; border-radius: 20px; background: var(--green); color: #fff;
+}
+.goal .label { display: inline-flex; height: 40px; align-items: center; padding: 0 18px; border-radius: 999px; background: var(--yellow); color: var(--ink); font-size: 22px; font-weight: 800; }
+.goal p { margin-top: 18px; font-size: 29px; line-height: 1.38; font-weight: 600; }
+
+/* ---------- 5. design ---------- */
+.steps { position: absolute; left: 120px; top: 330px; width: 660px; list-style: none; counter-reset: step; }
+.steps li { position: relative; padding: 0 0 30px 84px; font-size: 32px; line-height: 1.36; font-weight: 500; counter-increment: step; }
+.steps li::before {
+    content: counter(step); position: absolute; left: 0; top: -4px;
+    display: grid; place-items: center; width: 56px; height: 52px; border-radius: 10px;
+    background: var(--blue-soft); font-size: 28px; font-weight: 800;
+}
+.steps b { font-weight: 800; }
+.design-visual { position: absolute; left: 860px; top: 90px; width: 940px; height: 900px; }
+.design-visual > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 2; background: var(--cream); }
+.board {
+    position: absolute; inset: 0; padding: 44px 48px; border-radius: 28px; background: #fff;
+    box-shadow: 0 28px 70px rgba(28, 28, 31, .16), 0 0 0 1px rgba(28, 28, 31, .08);
+    font-family: Inter, sans-serif; color: #181d27;
+}
+.board h4 { font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #717680; margin-bottom: 16px; }
+.board section + section { margin-top: 36px; padding-top: 32px; border-top: 1px solid #e9eaeb; }
+.swatches { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+.swatches div { height: 70px; border-radius: 10px; }
+.swatches span { display: block; margin-top: 8px; font-size: 13px; font-weight: 500; color: #717680; text-align: center; }
+.type-row { display: flex; align-items: flex-end; gap: 40px; }
+.type-row .aa { font-size: 120px; font-weight: 600; line-height: .9; letter-spacing: -0.04em; }
+.type-row .scale p { font-size: 18px; color: #535862; line-height: 1.6; }
+.type-row .scale p b { display: inline-block; width: 120px; color: #181d27; font-weight: 600; }
+.ui-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 10px; font-size: 17px; font-weight: 600; }
+.btn.primary { background: var(--g600); color: #fff; box-shadow: inset 0 0 0 1px rgba(10, 13, 18, .18), inset 0 -2px 0 rgba(10, 13, 18, .05); }
+.btn.secondary { background: #fff; color: #414651; box-shadow: inset 0 0 0 1px #d5d7da, 0 1px 2px rgba(10, 13, 18, .05); }
+.btn.link { color: var(--g700); padding: 0 6px; }
+.badge { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; font-size: 15px; font-weight: 500; }
+.badge.green { background: var(--g50); color: var(--g700); box-shadow: inset 0 0 0 1px var(--g200); }
+.badge.red { background: #fef3f2; color: #b42318; box-shadow: inset 0 0 0 1px #fecdca; }
+.badge.gray { background: #fafafa; color: #414651; box-shadow: inset 0 0 0 1px #e9eaeb; }
+.input { display: flex; align-items: center; gap: 10px; width: 100%; height: 50px; margin-top: 16px; padding: 0 16px; border-radius: 10px; box-shadow: inset 0 0 0 1px #d5d7da; font-size: 17px; color: #717680; }
+.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.theme { display: flex; align-items: center; justify-content: space-between; height: 84px; padding: 0 22px; border-radius: 14px; font-size: 18px; font-weight: 600; }
+.theme.light { background: #fafafa; box-shadow: inset 0 0 0 1px #e9eaeb; }
+.theme.dark { background: #0c0e12; color: #f7f7f7; box-shadow: inset 0 0 0 1px #22262f; }
+.theme .btn { height: 40px; font-size: 15px; padding: 0 14px; }
+
+/* ---------- 6. backend ---------- */
+.er-lines { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.ent { position: absolute; background: #fff; border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; }
+.ent-h { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; height: 66px; padding: 14px 22px 0; border-bottom: 3px solid var(--ink); }
+.ent-h b { font-size: 30px; font-weight: 800; white-space: nowrap; }
+.ent-h code, .ent li code { font-family: "JetBrains Mono", monospace; }
+.ent-h code { font-size: 18px; color: var(--muted); }
+.ent.main .ent-h { background: var(--green); color: #fff; }
+.ent.main .ent-h code { color: #d7f5df; }
+.ent ul { list-style: none; padding: 8px 0; }
+.ent li { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 40px; padding: 0 22px; font-size: 19px; }
+.ent li code { font-size: 18px; font-weight: 500; }
+.ent li span { color: var(--muted); font-size: 18px; text-align: right; white-space: nowrap; }
+.rel { position: absolute; transform: translate(-50%, -50%); padding: 3px 10px; border-radius: 999px; background: var(--yellow); border: 2px solid var(--ink); font-size: 16px; font-weight: 800; white-space: nowrap; }
+.flow { position: absolute; left: 1340px; top: 860px; width: 460px; }
+.flow h5 { font-size: 22px; font-weight: 800; margin-bottom: 12px; }
+.flow .row { display: flex; align-items: center; gap: 10px; font-family: "JetBrains Mono", monospace; font-size: 17px; font-weight: 700; }
+.flow .row span { padding: 6px 12px; border-radius: 8px; background: #fff; border: 2px solid var(--ink); }
+.flow .row span.ok { background: var(--g100); }
+.flow .row span.no { background: #fde2dd; }
+.s-back .stack { position: absolute; left: 120px; top: 976px; }
+
+/* ---------- 7-8. frontend ---------- */
+.feat { position: absolute; left: 960px; top: 96px; width: 840px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 34px; list-style: none; }
+.feat li { position: relative; padding-left: 40px; font-size: 25px; line-height: 1.34; font-weight: 500; }
+.feat li::before { content: ""; position: absolute; left: 0; top: 9px; width: 22px; height: 22px; border-radius: 6px; background: var(--g600); box-shadow: inset 0 0 0 5px var(--g100); }
+.feat b { font-weight: 800; }
+
+/* ---------- 9. end ---------- */
+.s-end { background: var(--blue); color: #fff; }
+.s-end .kicker { position: absolute; left: 120px; top: 100px; font-size: 34px; font-weight: 700; }
+.s-end h2 { position: absolute; left: 110px; bottom: 260px; font-size: 176px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
+.s-end h2 .line { display: block; }
+.s-end h2 .line + .line { margin-top: 34px; }
+.s-end h2 mark { display: inline-block; padding: .06em .12em .04em; border-radius: .08em; line-height: 1; }
+.s-end .sub { position: absolute; left: 120px; bottom: 110px; font-size: 44px; font-weight: 700; line-height: 1.25; }
+.qr-card { position: absolute; right: 120px; top: 96px; width: 300px; padding: 26px 26px 20px; border-radius: 24px; background: #fff; color: var(--ink); text-align: center; }
+.qr-card #qr { display: grid; place-items: center; }
+.qr-card #qr img, .qr-card #qr canvas { width: 248px; height: 248px; }
+.qr-card p { margin-top: 14px; font-size: 19px; font-weight: 700; }
+.qr-card small { display: block; margin-top: 2px; font-size: 16px; color: var(--muted); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<!-- ======================= 1. Інтро ======================= -->
+<section class="slide s-intro">
+    <div class="panel"></div>
+    <div class="sun"></div>
+    <div class="left">
+        <div class="logo">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+                <rect width="64" height="64" rx="15" fill="#00a63e"/>
+                <g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8 2 22m16-7H9m-2.4 4h6.737c.245 0 .367 0 .482-.028a1 1 0 0 0 .29-.12c.1-.061.187-.148.36-.32L19.5 13.5c.239-.239.358-.358.455-.464a6 6 0 0 0 0-8.072A15.09 15.09 0 0 0 19.5 4.5c-.239-.239-.358-.358-.464-.455a6 6 0 0 0-8.072 0c-.106.097-.225.216-.464.455L5.469 9.531c-.173.173-.26.26-.322.36a1 1 0 0 0-.12.29C5 10.296 5 10.418 5 10.663V17.4c0 .56 0 .84.109 1.054a1 1 0 0 0 .437.437c.214.11.494.11 1.054.11Z"/>
+                </g>
+            </svg>
+            Eco Guard
+        </div>
+        <div class="main">
+            <span class="pill">Еко-сервіс</span>
+            <h1>Eco Guard</h1>
+            <p class="sub">Три кроки до чистішого міста: знайти пункт прийому, здати вторсировину, повідомити про проблему.</p>
+        </div>
+        <p class="foot">eco-guard.up.railway.app · ЛНУ ім. Івана Франка · 2026</p>
+    </div>
+    <figure class="browser" style="left: 1000px; top: 262px; width: 850px;">
+        <div class="bar"><i></i><i></i><i></i><span>eco-guard.up.railway.app</span></div>
+        <div class="shot" style="aspect-ratio: 1440 / 900;"><img src="assets/screens/home-hero.png" alt=""></div>
+    </figure>
+</section>
+
+<!-- ======================= 2. Команда ======================= -->
+<section class="slide s-team">
+    <div class="head">
+        <span class="pill">Команда</span>
+        <h2 class="title">Команда, яка<br>зібрала <mark>ідею</mark></h2>
+        <div class="bar-line"></div>
+        <p class="lead">Створено в рамках проєкту у ЛНУ ім.&nbsp;Івана Франка.</p>
+    </div>
+    <ol class="team" id="team"></ol>
+    <span class="page">2</span>
+</section>
+
+<!-- ======================= 3. Аналоги ======================= -->
+<section class="slide s-cmp">
+    <div class="head">
+        <span class="pill red">Аналіз аналогів</span>
+        <h2 class="title">Між скаргою і <mark>дією</mark> є порожнє місце</h2>
+    </div>
+    <table class="cmp">
+        <thead>
+            <tr><th>Сервіс</th><th>Що вже працює</th><th>Чого бракує</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>«ЕкоЗагроза»</td>
+                <td>Фіксує порушення, фото, відео, геолокацію та статус звернення.</td>
+                <td>Наступний практичний крок для користувача.</td>
+            </tr>
+            <tr>
+                <td>EcoinspectorUA</td>
+                <td>Веде реєстр екопроблем і передає інформацію уповноваженим органам.</td>
+                <td>Швидкий пошук пункту прийому вторсировини.</td>
+            </tr>
+            <tr class="ours">
+                <td>Eco Guard</td>
+                <td>Поєднує проблему з конкретною дією.</td>
+                <td>Знайти, здати, повідомити.</td>
+            </tr>
+        </tbody>
+    </table>
+    <p class="note"><b>Висновок:</b> скаргу вже є куди подати, але немає одного місця, де можна і повідомити про проблему, і одразу знайти, куди здати вторсировину.</p>
+    <span class="page">3</span>
+</section>
+
+<!-- ======================= 4. Концепція ======================= -->
+<section class="slide s-concept">
+    <div class="head">
+        <span class="pill">Концепція</span>
+        <h2 class="title">Одна карта<br>для <mark>двох дій</mark></h2>
+    </div>
+    <ul class="items">
+        <li><b>Здати</b> · обрати пластик, скло, папір, метал, батарейки або текстиль.</li>
+        <li><b>Знайти</b> · побачити адресу, графік, вимоги та прокласти маршрут.</li>
+        <li><b>Повідомити</b> · позначити екопроблему на карті з фото.</li>
+    </ul>
+    <figure class="browser" style="left: 900px; top: 96px; width: 900px;">
+        <div class="bar"><i></i><i></i><i></i><span>eco-guard.up.railway.app/map</span></div>
+        <div class="shot" style="aspect-ratio: 1440 / 880;"><img src="assets/screens/map.png" alt=""></div>
+    </figure>
+    <div class="goal">
+        <span class="label">Соціальна мета</span>
+        <p>Зробити сортування звичкою, а екопроблеми — видимими: кожен може знайти пункт прийому поруч і позначити звалище на карті.</p>
+    </div>
+    <span class="page">4</span>
+</section>
+
+<!-- ======================= 5. Дизайн ======================= -->
+<section class="slide s-design">
+    <div class="head">
+        <span class="pill yellow">Дизайн</span>
+        <h2 class="title">Етап <mark>дизайну</mark></h2>
+    </div>
+    <!-- ✏️ Текст від дизайнерів: замініть пункти нижче -->
+    <ol class="steps">
+        <li><b>Дослідження:</b> переглянули аналоги та зібрали референси карт і еко-сервісів.</li>
+        <li><b>Структура:</b> вайрфрейми ключових екранів — головна, карта, сторінка точки, форма.</li>
+        <li><b>Дизайн-система:</b> компоненти Untitled UI, шрифт Inter, зелений акцент.</li>
+        <li><b>Деталі:</b> світла й темна теми, адаптив під телефон, українська мова всюди.</li>
+    </ol>
+    <div class="design-visual">
+        <!-- 🖼️ Фото «дизайн 1»: покладіть файл у assets/design/design-1.png — він замінить дошку компонентів -->
+        <img src="assets/design/design-1.png" alt="" onerror="this.remove()">
+        <div class="board">
+            <section>
+                <h4>Кольори · brand</h4>
+                <div class="swatches">
+                    <div><div style="background: var(--g50); box-shadow: inset 0 0 0 1px #e9eaeb"></div><span>50</span></div>
+                    <div><div style="background: var(--g100)"></div><span>100</span></div>
+                    <div><div style="background: var(--g200)"></div><span>200</span></div>
+                    <div><div style="background: var(--g300)"></div><span>300</span></div>
+                    <div><div style="background: var(--g400)"></div><span>400</span></div>
+                    <div><div style="background: var(--g500)"></div><span>500</span></div>
+                    <div><div style="background: var(--g600)"></div><span>600</span></div>
+                    <div><div style="background: var(--g700)"></div><span>700</span></div>
+                    <div><div style="background: var(--g800)"></div><span>800</span></div>
+                    <div><div style="background: var(--g900)"></div><span>900</span></div>
+                </div>
+            </section>
+            <section>
+                <h4>Типографіка · Inter</h4>
+                <div class="type-row">
+                    <div class="aa">Аа</div>
+                    <div class="scale">
+                        <p><b>Display</b>Знайдіть, куди здати</p>
+                        <p><b>Text</b>Пункти прийому й екопроблеми</p>
+                        <p><b>Weights</b>400 · 500 · 600</p>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <h4>Компоненти · Untitled UI</h4>
+                <div class="ui-row">
+                    <span class="btn primary">Додати точку</span>
+                    <span class="btn secondary">Увійти</span>
+                    <span class="btn link">Детальніше →</span>
+                    <span class="badge green">Пункт прийому</span>
+                    <span class="badge red">Екологічна проблема</span>
+                    <span class="badge gray">Пластик</span>
+                </div>
+                <div class="input">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#717680" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+                    Місто, вулиця або назва пункту
+                </div>
+            </section>
+            <section>
+                <h4>Теми</h4>
+                <div class="themes">
+                    <div class="theme light">Світла <span class="btn primary">Знайти</span></div>
+                    <div class="theme dark">Темна <span class="btn primary">Знайти</span></div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <span class="page">5</span>
+</section>
+
+<!-- ======================= 6. Бекенд ======================= -->
+<section class="slide s-back">
+    <div class="head">
+        <span class="pill">Бекенд</span>
+        <h2 class="title">Дані, що тримають сервіс <mark>разом</mark></h2>
+    </div>
+
+    <svg class="er-lines" viewBox="0 0 1920 1080" aria-hidden="true">
+        <g stroke="#1c1c1f" stroke-width="3" fill="none">
+            <path d="M520 400 H660"/>   <!-- users → points -->
+            <path d="M320 616 V690"/>   <!-- users → comments -->
+            <path d="M520 780 H660"/>   <!-- points → comments -->
+            <path d="M1200 410 H1340"/> <!-- points → waste kinds -->
+            <path d="M1200 700 H1340"/> <!-- points → photos -->
+        </g>
+    </svg>
+
+    <div class="ent" style="left: 120px; top: 330px; width: 400px;">
+        <div class="ent-h"><b>Користувач</b><code>users</code></div>
+        <ul>
+            <li><code>id</code><span>PK</span></li>
+            <li><code>first_name, last_name</code><span></span></li>
+            <li><code>email</code><span>унікальний</span></li>
+            <li><code>password_hash</code><span>Argon2</span></li>
+            <li><code>role</code><span>user | admin</span></li>
+        </ul>
+    </div>
+
+    <div class="ent" style="left: 120px; top: 690px; width: 400px;">
+        <div class="ent-h"><b>Коментар</b><code>comments</code></div>
+        <ul>
+            <li><code>id</code><span>PK</span></li>
+            <li><code>point_id, author_id</code><span>FK</span></li>
+            <li><code>text</code><span>текст</span></li>
+            <li><code>is_hidden</code><span>приховує адмін</span></li>
+        </ul>
+    </div>
+
+    <div class="ent main" style="left: 660px; top: 330px; width: 540px;">
+        <div class="ent-h"><b>Точка</b><code>points</code></div>
+        <ul>
+            <li><code>id</code><span>PK</span></li>
+            <li><code>type</code><span>collection | eco_problem</span></li>
+            <li><code>title, description</code><span>текст</span></li>
+            <li><code>latitude, longitude</code><span>координати</span></li>
+            <li><code>city, street</code><span>з Nominatim</span></li>
+            <li><code>problem_kind</code><span>10 видів проблем</span></li>
+            <li><code>schedule</code><span>JSON · null = 24/7</span></li>
+            <li><code>status</code><span>pending | approved | rejected</span></li>
+            <li><code>is_hidden</code><span>приховує адмін</span></li>
+            <li><code>author_id</code><span>FK → users</span></li>
+        </ul>
+    </div>
+
+    <div class="ent" style="left: 1340px; top: 330px; width: 460px;">
+        <div class="ent-h"><b>Вторсировина</b><code>point_waste_kinds</code></div>
+        <ul>
+            <li><code>point_id</code><span>PK, FK</span></li>
+            <li><code>kind</code><span>6 видів вторсировини</span></li>
+        </ul>
+    </div>
+
+    <div class="ent" style="left: 1340px; top: 580px; width: 460px;">
+        <div class="ent-h"><b>Фото</b><code>point_photos</code></div>
+        <ul>
+            <li><code>id</code><span>PK</span></li>
+            <li><code>point_id</code><span>FK</span></li>
+            <li><code>path</code><span>файл у /media</span></li>
+            <li><code>position</code><span>порядок</span></li>
+        </ul>
+    </div>
+
+    <span class="rel" style="left: 590px; top: 400px;">1 : N</span>
+    <span class="rel" style="left: 320px; top: 653px;">1 : N</span>
+    <span class="rel" style="left: 590px; top: 780px;">1 : N</span>
+    <span class="rel" style="left: 1270px; top: 410px;">1 : N</span>
+    <span class="rel" style="left: 1270px; top: 700px;">1 : N</span>
+
+    <div class="flow">
+        <h5>Модерація точки</h5>
+        <div class="row"><span>pending</span>→<span class="ok">approved</span><span class="no">rejected</span></div>
+    </div>
+
+    <div class="chips stack">
+        <span class="chip">FastAPI</span>
+        <span class="chip">SQLAlchemy 2</span>
+        <span class="chip">Alembic</span>
+        <span class="chip">SQLite → MySQL</span>
+        <span class="chip">JWT + Argon2</span>
+        <span class="chip">Nominatim</span>
+        <span class="chip">106 автотестів</span>
+        <span class="chip">Railway</span>
+    </div>
+    <span class="page">6</span>
+</section>
+
+<!-- ======================= 7. Фронтенд 1 ======================= -->
+<section class="slide s-front">
+    <div class="head">
+        <span class="pill">Фронтенд · 1</span>
+        <h2 class="title">Карта і <mark>пошук</mark></h2>
+    </div>
+    <ul class="feat">
+        <li><b>Пошук</b> за містом чи вулицею, швидкий вибір великих міст.</li>
+        <li><b>Фільтри</b> за типом точки та видом вторсировини.</li>
+        <li><b>«Поруч зі мною»</b> — точки за відстанню від вас.</li>
+        <li><b>Довідник:</b> що приймають і що ні.</li>
+    </ul>
+    <figure class="browser" style="left: 120px; top: 320px; width: 1040px;">
+        <div class="bar"><i></i><i></i><i></i><span>eco-guard.up.railway.app/map</span></div>
+        <div class="shot" style="aspect-ratio: 1280 / 760;"><img src="assets/screens/map-near.jpg" alt=""></div>
+    </figure>
+    <figure class="browser" style="left: 1220px; top: 320px; width: 580px;">
+        <div class="bar"><i></i><i></i><i></i><span>eco-guard.up.railway.app/#waste</span></div>
+        <div class="shot" style="aspect-ratio: 2880 / 2280;"><img src="assets/screens/waste.png" alt=""></div>
+    </figure>
+    <div class="chips" style="position: absolute; left: 1220px; top: 870px; width: 600px;">
+        <span class="chip">Next.js 16</span>
+        <span class="chip">React 19</span>
+        <span class="chip">Untitled UI</span>
+        <span class="chip">Tailwind CSS 4</span>
+        <span class="chip">Leaflet + OpenStreetMap</span>
+    </div>
+    <span class="page">7</span>
+</section>
+
+<!-- ======================= 8. Фронтенд 2 ======================= -->
+<section class="slide s-front">
+    <div class="head">
+        <span class="pill">Фронтенд · 2</span>
+        <h2 class="title">Точка, теми<br>й <mark>адаптив</mark></h2>
+    </div>
+    <ul class="feat">
+        <li><b>Сторінка точки:</b> що приймають, графік, маршрут, коментарі.</li>
+        <li><b>Світла й темна</b> теми — разом із картою.</li>
+        <li><b>Адаптив</b> під телефон.</li>
+        <li><b>Кабінет:</b> «Мої точки» та адмін-панель модерації.</li>
+    </ul>
+    <figure class="browser" style="left: 120px; top: 420px; width: 840px;">
+        <div class="bar"><i></i><i></i><i></i><span>eco-guard.up.railway.app/points/5</span></div>
+        <div class="shot" style="aspect-ratio: 1440 / 960;"><img src="assets/screens/point.png" alt=""></div>
+    </figure>
+    <figure class="browser dark" style="left: 1010px; top: 420px; width: 640px;">
+        <div class="bar"><i></i><i></i><i></i><span>eco-guard.up.railway.app</span></div>
+        <div class="shot" style="aspect-ratio: 1440 / 900;"><img src="assets/screens/home-dark.png" alt=""></div>
+    </figure>
+    <div class="phone" style="left: 1570px; top: 540px; width: 230px;">
+        <img src="assets/screens/mobile-point.png" alt="">
+    </div>
+    <span class="page">8</span>
+</section>
+
+<!-- ======================= 9. Кінець ======================= -->
+<section class="slide s-end">
+    <span class="kicker">Кінець</span>
+    <div class="qr-card">
+        <div id="qr"></div>
+        <p>eco-guard.up.railway.app</p>
+        <small>Спробуйте самі</small>
+    </div>
+    <h2><span class="line">ДЯКУЄМО</span><span class="line">ЗА <mark>УВАГУ</mark></span></h2>
+    <p class="sub">Знайти пункт. Здати вторсировину.<br>Повідомити про проблему.</p>
+</section>
+
+<script>
+    // ✏️ Команда: додайте photo: "assets/team/<файл>.jpg", щоб замість ініціалів було фото
+    const TEAM = [
+        { name: "Кирило Біцай", photo: "https://kyrylo.tech/avatars/official.jpg" },
+        { name: "Артемій Ващенок" },
+        { name: "Андрій Мисак" },
+        { name: "Владислав Гросарчук" },
+        { name: "Ілля Кругляк" },
+        { name: "Нестор-Іван Гунят" },
+        { name: "Денис Бартосевич" },
+        { name: "Тимур Постернак" },
+    ];
+
+    const initials = (name) => name.split(/[\s-]+/).slice(0, 2).map((p) => p[0]).join("").toUpperCase();
+    document.getElementById("team").innerHTML = TEAM.map((m, i) => `
+        <li>
+            <span class="n">${String(i + 1).padStart(2, "0")}</span>
+            <span class="av">${m.photo ? `<img src="${m.photo}" alt="">` : initials(m.name)}</span>
+            <span class="name">${m.name}</span>
+        </li>`).join("");
+
+    if (window.QRCode) {
+        new QRCode(document.getElementById("qr"), {
+            text: "https://eco-guard.up.railway.app",
+            width: 496, height: 496,
+            colorDark: "#1c1c1f", colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M,
+        });
+    }
+</script>
+</body>
+</html>
