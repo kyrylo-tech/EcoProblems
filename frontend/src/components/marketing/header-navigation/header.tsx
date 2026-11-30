@@ -10,7 +10,6 @@ import { EcoGuardLogo } from "@/components/foundations/logo/eco-guard-logo";
 import type { User } from "@/lib/types";
 import { cx } from "@/utils/cx";
 import { AccountMenu, MobileAccount } from "./base-components/account-menu";
-import { DropdownMenuMap } from "./dropdown-menu-map";
 
 export const LOGIN_HREF = "/login";
 export const ADD_POINT_HREF = "/points/new";
@@ -22,11 +21,11 @@ type HeaderNavItem = {
 };
 
 const headerNavItems: HeaderNavItem[] = [
-    { label: "Карта", href: "/map", menu: <DropdownMenuMap /> },
+    { label: "Карта", href: "/map" },
     { label: "Що здавати", href: "/#waste" },
     { label: "Екопроблеми", href: "/map?type=eco_problem" },
-    { label: "Як це працює", href: "/#how" },
-    { label: "Для бізнесу", href: "/#business" },
+    { label: "Як це працює", href: "/how-it-works" },
+    { label: "Для бізнесу", href: "/business" },
 ];
 
 const footerNavItems = [

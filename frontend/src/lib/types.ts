@@ -107,3 +107,38 @@ export interface PointDetail extends PointSummary {
     description: string | null;
     photos: PointPhoto[];
 }
+
+/** Public author info attached to points and comments. */
+export interface Author {
+    id: number;
+    first_name: string;
+    last_name: string;
+}
+
+/** Moderation fields returned for points in /points/mine and /admin/points. */
+export interface PointModeration {
+    status: PointStatus;
+    rejection_reason: string | null;
+    is_hidden: boolean;
+    moderated_at: string | null;
+    updated_at: string;
+    comments_count: number;
+}
+
+export interface OwnPoint extends PointDetail, PointModeration {
+    author: Author;
+}
+
+/** /admin/points: admins also see the author's email and role. */
+export interface AdminPoint extends PointDetail, PointModeration {
+    author: User;
+}
+
+export interface PointComment {
+    id: number;
+    point_id: number;
+    text: string;
+    author: Author;
+    is_hidden: boolean;
+    created_at: string;
+}

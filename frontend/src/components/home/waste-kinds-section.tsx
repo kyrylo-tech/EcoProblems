@@ -1,21 +1,11 @@
-"use client";
-
-import { ArrowRight, XClose } from "@untitledui/icons";
+import { ArrowRight } from "@untitledui/icons";
 import { Button } from "@/components/base/buttons/button";
 import { FeatureTextFeaturedIconCard } from "@/components/marketing/features/base-components/feature-text";
-import type { WasteKind, WasteKindOption } from "@/lib/types";
-import { cx } from "@/utils/cx";
+import type { WasteKindOption } from "@/lib/types";
 import { wasteKindIcons } from "./icons";
 
-/** Untitled UI `features-icon-cards-01`: one card per waste kind from /api/catalog. */
-
-interface WasteKindsSectionProps {
-    wasteKinds: WasteKindOption[];
-    activeWaste: WasteKind | null;
-    onToggle: (kind: WasteKind) => void;
-}
-
-export const WasteKindsSection = ({ wasteKinds, activeWaste, onToggle }: WasteKindsSectionProps) => {
+/** Untitled UI `features-icon-cards-01`: what each waste kind includes, with a jump to matching points on the map. */
+export const WasteKindsSection = ({ wasteKinds }: { wasteKinds: WasteKindOption[] }) => {
     return (
         <section id="waste" className="scroll-mt-18 bg-primary py-16 md:py-24">
             <div className="mx-auto w-full max-w-container px-4 md:px-8">
@@ -23,8 +13,7 @@ export const WasteKindsSection = ({ wasteKinds, activeWaste, onToggle }: WasteKi
                     <span className="text-sm font-semibold text-brand-secondary md:text-md">Що здавати</span>
                     <h2 className="mt-3 text-display-sm font-semibold text-primary md:text-display-md">Що можна здати на переробку</h2>
                     <p className="mt-4 text-lg text-tertiary md:mt-5 md:text-xl">
-                        Оберіть тип вторсировини — карта покаже лише ті пункти, які його приймають. Вимоги можуть відрізнятися, тому
-                        перевіряйте сторінку пункту.
+                        Коротко про кожен вид вторсировини: що приймають, а що ні. Вимоги конкретного пункту дивіться на його сторінці.
                     </p>
                 </div>
 
@@ -33,29 +22,32 @@ export const WasteKindsSection = ({ wasteKinds, activeWaste, onToggle }: WasteKi
                         <p className="text-md text-tertiary">Не вдалося завантажити перелік вторсировини. Спробуйте оновити сторінку.</p>
                     ) : (
                         <ul className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                            {wasteKinds.map((kind) => {
-                                const isActive = kind.value === activeWaste;
-                                return (
-                                    <li key={kind.value} className={cx("flex *:flex-1", isActive && "rounded-sm ring-2 ring-brand")}>
-                                        <FeatureTextFeaturedIconCard
-                                            icon={wasteKindIcons[kind.value]}
-                                            title={kind.label}
-                                            subtitle={kind.description}
-                                            footer={
-                                                <Button
-                                                    color="link-color"
-                                                    size="lg"
-                                                    iconTrailing={isActive ? XClose : ArrowRight}
-                                                    onClick={() => onToggle(kind.value)}
-                                                    aria-pressed={isActive}
-                                                >
-                                                    {isActive ? "Скинути фільтр" : "Показати на карті"}
+                            {wasteKinds.map((kind) => (
+                                <li key={kind.value} className="flex *:flex-1">
+                                    <FeatureTextFeaturedIconCard
+                                        icon={wasteKindIcons[kind.value]}
+                                        title={kind.label}
+                                        subtitle={kind.description}
+                                        footer={
+                                            <div className="flex flex-col gap-4">
+                                                <dl className="flex flex-col gap-3 text-sm">
+                                                    <div>
+                                                        <dt className="font-semibold text-success-primary">Приймають</dt>
+                                                        <dd className="mt-0.5 text-tertiary">{kind.accepted}</dd>
+                                                    </div>
+                                                    <div>
+                                                        <dt className="font-semibold text-error-primary">Не приймають</dt>
+                                                        <dd className="mt-0.5 text-tertiary">{kind.not_accepted}</dd>
+                                                    </div>
+                                                </dl>
+                                                <Button color="link-color" size="lg" iconTrailing={ArrowRight} href={`/map?type=collection&waste=${kind.value}`} className="self-start">
+                                                    Знайти пункти на карті
                                                 </Button>
-                                            }
-                                        />
-                                    </li>
-                                );
-                            })}
+                                            </div>
+                                        }
+                                    />
+                                </li>
+                            ))}
                         </ul>
                     )}
                 </div>

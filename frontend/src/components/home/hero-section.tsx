@@ -1,146 +1,83 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowRight, MarkerPin01, Route, SearchLg } from "@untitledui/icons";
+import { ArrowRight, Expand01, SearchLg } from "@untitledui/icons";
+import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
 import { BadgeGroup } from "@/components/base/badges/badge-groups";
-import { Badge, BadgeWithButton } from "@/components/base/badges/badges";
 import { Button } from "@/components/base/buttons/button";
 import { Form } from "@/components/base/form/form";
 import { Input } from "@/components/base/input/input";
-import { FeaturedIcon } from "@/components/foundations/featured-icon/featured-icon";
-import { ADD_POINT_HREF } from "@/components/marketing/header-navigation/header";
-import { directionsUrl, formatAddress } from "@/lib/format";
 import type { PointSummary, WasteKindOption } from "@/lib/types";
-import { UkraineMap } from "./ukraine-map";
 
-/** Untitled UI `hero-split-image-01`: the image half shows the live map of collection points. */
+const InteractiveMap = dynamic(() => import("@/components/map/interactive-map").then((module) => module.InteractiveMap), {
+    ssr: false,
+    loading: () => <div className="flex size-full min-h-90 items-center justify-center bg-secondary text-sm text-tertiary">Завантаження карти…</div>,
+});
 
-interface HeroSectionProps {
-    points: PointSummary[];
-    wasteKinds: WasteKindOption[];
-    activeWaste: WasteKindOption | null;
-    onClearWaste: () => void;
-    activePoint: PointSummary | null;
-    onSelectPoint: (point: PointSummary) => void;
-}
-
-export const HeroSection = ({
-    points,
-    wasteKinds,
-    activeWaste,
-    onClearWaste,
-    activePoint,
-    onSelectPoint,
-}: HeroSectionProps) => {
+/** Untitled UI `hero-split-image-01`: the image half is a live OpenStreetMap with every published point. */
+export const HeroSection = ({ points, wasteKinds }: { points: PointSummary[]; wasteKinds: WasteKindOption[] }) => {
     const router = useRouter();
     const [query, setQuery] = useState("");
-    const labelOf = new Map(wasteKinds.map((kind) => [kind.value, kind.label]));
 
     return (
-        <section id="map" className="relative scroll-mt-18 bg-primary py-16 lg:flex lg:min-h-180 lg:items-center lg:py-24">
+        <section className="relative bg-primary py-12 md:py-16 lg:flex lg:min-h-180 lg:items-center lg:py-24">
             <div className="mx-auto flex w-full max-w-container items-center px-4 md:px-8">
-                <div className="flex flex-col items-start md:max-w-3xl lg:w-1/2 lg:pr-8">
-                    <a href="#problems" className="rounded-[10px] outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2">
-                        <BadgeGroup className="hidden md:flex" size="lg" addonText="Нове" iconTrailing={ArrowRight} theme="modern" color="brand">
-                            Повідомляйте про екопроблеми поруч
-                        </BadgeGroup>
-                        <BadgeGroup className="md:hidden" size="md" addonText="Нове" iconTrailing={ArrowRight} theme="modern" color="brand">
-                            Повідомляйте про екопроблеми
+                <div className="flex flex-col items-start md:max-w-3xl lg:w-1/2 lg:pr-12">
+                    <a href="/map?type=eco_problem" className="rounded-[10px] outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2">
+                        <BadgeGroup size="md" addonText="Екопроблеми" iconTrailing={ArrowRight} theme="modern" color="brand">
+                            Повідомляйте про звалища поруч
                         </BadgeGroup>
                     </a>
 
-                    <h1 className="mt-4 text-display-md font-semibold text-primary md:text-display-lg lg:text-display-xl">
-                        Знайдіть, куди здати вторсировину
-                    </h1>
+                    <h1 className="mt-4 text-display-md font-semibold text-primary md:text-display-lg lg:text-display-xl">Знайдіть, куди здати вторсировину</h1>
                     <p className="mt-4 text-lg text-balance text-tertiary md:mt-6 md:max-w-lg md:text-xl">
-                        Пункти прийому пластику, скла, паперу, металу та батарейок на одній карті — з адресами, графіком і переліком того, що
-                        приймають.
+                        Пункти прийому й екологічні проблеми на одній карті — з адресами, графіком роботи та переліком того, що приймають.
                     </p>
 
                     <Form
                         role="search"
                         onSubmit={(event) => {
                             event.preventDefault();
-                            const searchQuery = query.trim();
-                            router.push(searchQuery ? `/map?q=${encodeURIComponent(searchQuery)}` : "/map");
+                            const q = query.trim();
+                            router.push(q ? `/map?q=${encodeURIComponent(q)}` : "/map");
                         }}
-                        className="mt-8 flex w-full flex-col items-stretch gap-4 md:mt-12 md:max-w-120 md:flex-row md:items-start"
+                        className="mt-8 flex w-full flex-col items-stretch gap-3 md:mt-10 md:max-w-120 md:flex-row md:items-start"
                     >
-                        <Input
-                            size="lg"
-                            name="q"
-                            type="search"
-                            icon={SearchLg}
-                            aria-label="Пошук пунктів"
-                            placeholder="Місто, вулиця або назва пункту"
-                            wrapperClassName="py-0.5"
-                            value={query}
-                            onChange={setQuery}
-                            hint="Наприклад: Львів, Городоцька або «Чисте місто»."
-                        />
+                        <Input size="lg" name="q" type="search" icon={SearchLg} aria-label="Пошук на карті" placeholder="Місто, вулиця або назва пункту" wrapperClassName="py-0.5" value={query} onChange={setQuery} />
                         <Button type="submit" size="xl">
                             Знайти
                         </Button>
                     </Form>
+
+                    {wasteKinds.length > 0 && (
+                        <div className="mt-5 flex flex-wrap items-center gap-2">
+                            <span className="text-sm text-tertiary">Шукаю, куди здати:</span>
+                            {wasteKinds.map((kind) => (
+                                <Button key={kind.value} color="secondary" size="xs" href={`/map?type=collection&waste=${kind.value}`}>
+                                    {kind.label}
+                                </Button>
+                            ))}
+                        </div>
+                    )}
                 </div>
             </div>
 
-            <div className="relative mt-16 w-full px-4 md:px-8 lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-full lg:w-1/2 lg:px-0">
-                <div className="relative flex size-full flex-col justify-center gap-6 rounded-2xl bg-secondary p-4 md:p-8 lg:rounded-none lg:p-12 xl:p-16">
-                    {activeWaste && (
-                        <div className="flex">
-                            <BadgeWithButton type="pill-color" color="brand" size="lg" buttonLabel="Скинути фільтр" onButtonClick={onClearWaste}>
-                                Приймають: {activeWaste.label.toLowerCase()}
-                            </BadgeWithButton>
+            <div className="relative mt-12 w-full px-4 md:px-8 lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-full lg:w-1/2 lg:px-0">
+                <div className="relative h-100 overflow-hidden rounded-2xl ring-1 ring-secondary md:h-120 lg:h-full lg:rounded-none lg:ring-0">
+                    <InteractiveMap points={points} fitToPoints scrollWheelZoom={false} className="h-full min-h-0" />
+                    <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[400] flex flex-wrap items-end justify-between gap-3">
+                        <div className="flex gap-3 rounded-lg bg-primary/90 px-3 py-2 text-xs font-medium text-secondary shadow-sm ring-1 ring-secondary">
+                            <span className="inline-flex items-center gap-1.5">
+                                <span className="size-2.5 rounded-full bg-brand-solid" /> Пункти прийому
+                            </span>
+                            <span className="inline-flex items-center gap-1.5">
+                                <span className="size-2.5 rounded-full bg-error-solid" /> Екопроблеми
+                            </span>
                         </div>
-                    )}
-
-                    <UkraineMap points={points} activeId={activePoint?.id ?? null} onSelect={onSelectPoint} />
-
-                    <div className="flex flex-col gap-4 rounded-xl bg-primary p-4 shadow-lg ring-1 ring-secondary_alt sm:flex-row sm:items-center md:p-5">
-                        {activePoint ? (
-                            <>
-                                <div className="flex min-w-0 flex-1 gap-3">
-                                    <FeaturedIcon icon={MarkerPin01} size="md" color="brand" theme="light" />
-                                    <div className="min-w-0">
-                                        <p className="truncate text-md font-semibold text-primary">{activePoint.title}</p>
-                                        <p className="text-sm text-tertiary">{formatAddress(activePoint.street, activePoint.city)}</p>
-                                        <div className="mt-2 flex flex-wrap gap-1">
-                                            {activePoint.accepted_waste.map((kind) => (
-                                                <Badge key={kind} type="pill-color" color={kind === activeWaste?.value ? "brand" : "gray"} size="sm">
-                                                    {labelOf.get(kind) ?? kind}
-                                                </Badge>
-                                            ))}
-                                        </div>
-                                    </div>
-                                </div>
-                                <Button
-                                    color="secondary"
-                                    size="md"
-                                    iconLeading={Route}
-                                    href={directionsUrl(activePoint.latitude, activePoint.longitude)}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="shrink-0"
-                                >
-                                    Маршрут
-                                </Button>
-                            </>
-                        ) : (
-                            <>
-                                <div className="flex flex-1 items-center gap-3">
-                                    <FeaturedIcon icon={MarkerPin01} size="md" color="gray" theme="modern" />
-                                    <p className="text-sm text-tertiary">
-                                        {activeWaste ? "Поки немає пунктів, які це приймають." : "Тут поки немає пунктів."} Знаєте такий? Додайте
-                                        його на карту.
-                                    </p>
-                                </div>
-                                <Button size="md" href={ADD_POINT_HREF} className="shrink-0">
-                                    Додати пункт
-                                </Button>
-                            </>
-                        )}
+                        <Button size="md" iconLeading={Expand01} href="/map" className="pointer-events-auto shadow-lg">
+                            Відкрити повну карту
+                        </Button>
                     </div>
                 </div>
             </div>

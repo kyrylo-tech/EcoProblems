@@ -33,7 +33,16 @@ export const EcoProblemsSection = ({ problemKinds }: { problemKinds: EcoProblemK
                         <ul className="grid w-full grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 md:gap-y-8">
                             {featured.map((kind) => (
                                 <li key={kind.value} className="flex *:flex-1">
-                                    <FeatureTextFeaturedIconCard icon={ecoProblemIcons[kind.value]} title={kind.label} subtitle={kind.description} />
+                                    <FeatureTextFeaturedIconCard
+                                        icon={ecoProblemIcons[kind.value]}
+                                        title={kind.label}
+                                        subtitle={kind.description}
+                                        footer={
+                                            <Button color="link-color" size="md" iconTrailing={ArrowRight} href={`/map?type=eco_problem&problem_kind=${kind.value}`}>
+                                                Дивитися на карті
+                                            </Button>
+                                        }
+                                    />
                                 </li>
                             ))}
                         </ul>

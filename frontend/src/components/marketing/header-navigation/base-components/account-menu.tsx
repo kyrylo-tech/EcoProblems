@@ -1,7 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
-import { LogOut01 } from "@untitledui/icons";
+import { LogOut01, MarkerPin01, Plus, ShieldTick } from "@untitledui/icons";
 import { Button as AriaButton } from "react-aria-components";
 import { Avatar } from "@/components/base/avatar/avatar";
 import { AvatarLabelGroup } from "@/components/base/avatar/avatar-label-group";
@@ -11,6 +11,12 @@ import { Dropdown } from "@/components/base/dropdown/dropdown";
 import { logout } from "@/lib/auth-actions";
 import type { User } from "@/lib/types";
 import { cx } from "@/utils/cx";
+
+const accountLinks = (user: User) => [
+    ...(user.role === "admin" ? [{ id: "admin", label: "Адмін-панель", href: "/admin", icon: ShieldTick }] : []),
+    { id: "mine", label: "Мої точки", href: "/points/mine", icon: MarkerPin01 },
+    { id: "new", label: "Додати точку", href: "/points/new", icon: Plus },
+];
 
 const fullName = (user: User) => `${user.first_name} ${user.last_name}`;
 const initials = (user: User) => `${user.first_name.charAt(0)}${user.last_name.charAt(0)}`.toUpperCase();
@@ -53,6 +59,14 @@ export const AccountMenu = ({ user }: { user: User }) => {
                     <AccountLabel user={user} />
                 </div>
                 <Dropdown.Menu aria-label="Меню акаунта">
+                    <Dropdown.Section>
+                        {accountLinks(user).map((link) => (
+                            <Dropdown.Item key={link.id} id={link.id} icon={link.icon} href={link.href}>
+                                {link.label}
+                            </Dropdown.Item>
+                        ))}
+                    </Dropdown.Section>
+                    <Dropdown.Separator />
                     <Dropdown.Item id="logout" icon={LogOut01} onAction={() => startTransition(() => logout())}>
                         Вийти
                     </Dropdown.Item>
@@ -69,6 +83,15 @@ export const MobileAccount = ({ user }: { user: User }) => {
     return (
         <div className="flex flex-col gap-4">
             <AccountLabel user={user} />
+            <ul className="flex flex-col gap-1">
+                {accountLinks(user).map((link) => (
+                    <li key={link.id}>
+                        <Button color="link-gray" size="md" iconLeading={link.icon} href={link.href}>
+                            {link.label}
+                        </Button>
+                    </li>
+                ))}
+            </ul>
             <Button color="secondary" size="md" iconLeading={LogOut01} isLoading={isPending} onPress={() => startTransition(() => logout())}>
                 Вийти
             </Button>
